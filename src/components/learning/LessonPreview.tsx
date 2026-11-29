@@ -35,9 +35,11 @@ export function LessonPreview({ technique }: { technique: Technique }) {
     const skill = state.skills.find((s) => s.id === technique.skillId)
     const next = Math.min(100, (skill?.percent ?? 0) + technique.impact)
     dispatch({ type: 'startLesson', techniqueId: technique.id })
+    // The prototype skips the watch-and-learn step, so the button stands for
+    // finishing the lesson and the toast says so, matching the jump on Home.
     notify(
-      `Started ${technique.title}`,
-      `Saved to Continue Learning. ${skillLabel} ${skill?.percent ?? 0}% to ${next}%.`,
+      `Lesson complete: ${skillLabel} ${skill?.percent ?? 0}% → ${next}%`,
+      `${technique.title} · added to Continue Learning.`,
     )
   }
 
