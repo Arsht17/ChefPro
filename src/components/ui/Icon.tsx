@@ -2,6 +2,10 @@ import logoChef from '../../assets/icons/logo-chef.svg'
 import search from '../../assets/icons/search.svg'
 import bell from '../../assets/icons/bell.svg'
 import bookmark from '../../assets/icons/bookmark.svg'
+import bookmarkFilled from '../../assets/icons/bookmark-filled.svg'
+import checkCircle from '../../assets/icons/check-circle.svg'
+import restaurant from '../../assets/icons/restaurant.svg'
+import school from '../../assets/icons/school.svg'
 import techniques from '../../assets/icons/techniques.svg'
 import recipes from '../../assets/icons/recipes.svg'
 import events from '../../assets/icons/events.svg'
@@ -29,6 +33,10 @@ export const icons = {
   search,
   bell,
   bookmark,
+  bookmarkFilled,
+  checkCircle,
+  restaurant,
+  school,
   techniques,
   recipes,
   events,

@@ -23,6 +23,17 @@ export function Toasts() {
               <p className="mt-0.5 text-body-xs text-white/80">{toast.body}</p>
             )}
           </div>
+          {toast.action && (
+            <button
+              onClick={() => {
+                toast.action?.onClick()
+                dismissToast(toast.id)
+              }}
+              className="-my-1 shrink-0 rounded-full border border-white/30 px-3 py-1 text-body-xs font-bold tracking-[0.6px] uppercase transition-colors hover:border-white hover:bg-white hover:text-charcoal"
+            >
+              {toast.action.label}
+            </button>
+          )}
           <button
             onClick={() => dismissToast(toast.id)}
             className="-m-1 rounded-full p-1 text-white/70 transition-colors hover:text-white"

@@ -29,7 +29,7 @@ function GoalRing({ percent }: { percent: number }) {
       />
       <text
         x="48" y="48" textAnchor="middle" dominantBaseline="central"
-        className="fill-[var(--color-text)] text-[20px] font-normal"
+        className="fill-[var(--color-numeral)] text-[20px] font-semibold"
       >
         {percent}%
       </text>
@@ -167,19 +167,19 @@ export function LearningActivity() {
   const { state } = useApp()
   const rows = [
     {
-      icon: 'techniques',
+      icon: 'checkCircle',
       label: 'Lessons Completed',
       sub: `${state.activity.lessonsCompleted} this week`,
       value: state.activity.lessonsCompleted,
     },
     {
-      icon: 'recipes',
+      icon: 'restaurant',
       label: 'Recipes Practiced',
       sub: `${state.activity.recipesPracticed} new dishes`,
       value: state.activity.recipesPracticed,
     },
     {
-      icon: 'navAcademy',
+      icon: 'school',
       label: 'Courses Active',
       sub: `${state.activity.coursesActive} in progress`,
       value: state.activity.coursesActive,

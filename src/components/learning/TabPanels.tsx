@@ -98,15 +98,30 @@ export function RecipesPanel({ chef }: { chef: Chef }) {
             level={recipe.level}
             thumbnail={recipe.thumbnail}
           >
-            <Button
-              disabled={saved}
+            {/* Figma "Save Bookmark" (4058:1199): an icon toggle rather than
+                a red pill, so five rows of it stay quiet and the saved ones
+                stand out. Pressing it again takes the recipe back out. */}
+            <button
+              aria-pressed={saved}
+              aria-label={`${saved ? 'Remove' : 'Save'} ${recipe.title} ${saved ? 'from' : 'to'} My Collection`}
+              title={saved ? 'Saved' : 'Save'}
               onClick={() => {
-                dispatch({ type: 'saveRecipe', recipeId: recipe.id })
-                notify('Saved to My Collection', recipe.title)
+                if (saved) {
+                  dispatch({ type: 'unsaveRecipe', recipeId: recipe.id })
+                  notify('Removed from My Collection', recipe.title)
+                } else {
+                  dispatch({ type: 'saveRecipe', recipeId: recipe.id })
+                  notify('Saved to My Collection', recipe.title)
+                }
               }}
+              className={`flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-200 ${
+                saved
+                  ? 'bg-primary text-text-inverse hover:bg-primary-strong'
+                  : 'bg-bg-01 text-text hover:bg-primary-strong hover:text-text-inverse'
+              }`}
             >
-              {saved ? 'Saved ✓' : 'Cook This'}
-            </Button>
+              <Icon name={saved ? 'bookmarkFilled' : 'bookmark'} size={24} />
+            </button>
           </LearnRow>
         )
       })}
@@ -165,6 +180,13 @@ export function EventsPanel({ chef }: { chef: Chef }) {
                   <div className="flex flex-wrap items-center gap-2">
                     <Tag>{event.minutes} min</Tag>
                     <Tag>{event.format}</Tag>
+                    {/* Status lives with the event's facts, so the button
+                        below is free to be the action. */}
+                    {reserved && (
+                      <span className="inline-flex items-center rounded-full bg-numeral-strong px-[13px] py-[5px] text-body-2xs leading-[15px] font-bold tracking-[1px] text-text-inverse uppercase">
+                        Reserved
+                      </span>
+                    )}
                   </div>
                   <p className="text-heading-s font-bold leading-[22.5px] text-text">
                     {event.title}
@@ -182,20 +204,40 @@ export function EventsPanel({ chef }: { chef: Chef }) {
                     year: 'numeric',
                   })}
                 </p>
-                <Button
-                  variant={reserved ? 'success' : 'primary'}
-                  className="self-start"
-                  disabled={reserved}
-                  onClick={() => {
-                    dispatch({ type: 'reserveEvent', eventId: event.id })
-                    notify(
-                      'Spot Reserved',
-                      `${event.title} — added to your learning schedule.`,
-                    )
-                  }}
-                >
-                  {reserved ? 'Reserved' : 'Reserve Spot'}
-                </Button>
+                {reserved ? (
+                  /* Cancelling gives up a limited place, so it is quiet (an
+                     outline, not red) and reversible through the toast's Undo
+                     rather than a confirm dialog. */
+                  <Button
+                    variant="ghost"
+                    className="self-start"
+                    onClick={() => {
+                      dispatch({ type: 'cancelReservation', eventId: event.id })
+                      notify('Reservation cancelled', event.title, {
+                        label: 'Undo',
+                        onClick: () =>
+                          dispatch({ type: 'reserveEvent', eventId: event.id }),
+                      })
+                    }}
+                  >
+                    Cancel reservation
+                    <span className="sr-only"> for {event.title}</span>
+                  </Button>
+                ) : (
+                  <Button
+                    className="self-start"
+                    onClick={() => {
+                      dispatch({ type: 'reserveEvent', eventId: event.id })
+                      notify(
+                        'Spot Reserved',
+                        `${event.title} — added to your learning schedule.`,
+                      )
+                    }}
+                  >
+                    Reserve Spot
+                    <span className="sr-only"> for {event.title}</span>
+                  </Button>
+                )}
               </div>
             )
           })}

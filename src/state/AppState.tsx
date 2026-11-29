@@ -65,7 +65,9 @@ type Action =
   | { type: 'startLesson'; techniqueId: string }
   | { type: 'saveTechnique'; techniqueId: string }
   | { type: 'saveRecipe'; recipeId: string }
+  | { type: 'unsaveRecipe'; recipeId: string }
   | { type: 'reserveEvent'; eventId: string }
+  | { type: 'cancelReservation'; eventId: string }
   | { type: 'toggleBookmark'; chefId: string }
   | { type: 'reset' }
 
@@ -170,11 +172,28 @@ function reducer(state: AppState, action: Action): AppState {
       }
     }
 
+    case 'unsaveRecipe':
+      if (!state.savedRecipeIds.includes(action.recipeId)) return state
+      return {
+        ...state,
+        savedRecipeIds: state.savedRecipeIds.filter((id) => id !== action.recipeId),
+        activity: {
+          ...state.activity,
+          recipesPracticed: Math.max(0, state.activity.recipesPracticed - 1),
+        },
+      }
+
     case 'reserveEvent':
       if (state.reservedEventIds.includes(action.eventId)) return state
       return {
         ...state,
         reservedEventIds: [...state.reservedEventIds, action.eventId],
+      }
+
+    case 'cancelReservation':
+      return {
+        ...state,
+        reservedEventIds: state.reservedEventIds.filter((id) => id !== action.eventId),
       }
 
     case 'toggleBookmark':
@@ -201,17 +220,24 @@ function reducer(state: AppState, action: Action): AppState {
    accumulating for as long as the visitor stays in the app - navigating
    between routes, opening chefs, starting lessons - and resets on reload. */
 
+/** Optional inline action on a toast, e.g. Undo after cancelling. */
+export interface ToastAction {
+  label: string
+  onClick: () => void
+}
+
 export interface Toast {
   id: number
   title: string
   body?: string
+  action?: ToastAction
 }
 
 interface AppContextValue {
   state: AppState
   dispatch: (action: Action) => void
   toasts: Toast[]
-  notify: (title: string, body?: string) => void
+  notify: (title: string, body?: string, action?: ToastAction) => void
   dismissToast: (id: number) => void
   /** Derived: goal ring recalculated from skills, not stored. */
   goalPercent: number
@@ -244,12 +270,13 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     const average =
       state.skills.reduce((sum, s) => sum + s.percent, 0) / state.skills.length
 
-    const notify = (title: string, body?: string) => {
+    const notify = (title: string, body?: string, action?: ToastAction) => {
       const id = ++toastId.current
-      setToasts((current) => [...current, { id, title, body }])
+      setToasts((current) => [...current, { id, title, body, action }])
+      // A toast carrying Undo stays longer, so there is time to reach it.
       window.setTimeout(
         () => setToasts((current) => current.filter((t) => t.id !== id)),
-        4000,
+        action ? 8000 : 4000,
       )
     }
 

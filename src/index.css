@@ -13,7 +13,9 @@
   /* colour ---------------------------------------------------------------- */
   --color-primary: #d62828; /* Figma: primary color   - CTAs, active nav, progress */
   --color-primary-hover: #e05e5e; /* Figma: Primary-hover   - hover on every red surface */
+  --color-primary-strong: #b51f1f; /* Figma Save Bookmark hover - darker, so a white icon stays readable */
   --color-numeral: #519654; /* Figma: Numeral color   - percentages, positive metrics */
+  --color-numeral-strong: #3e7a41; /* Numeral as a fill under white text - #519654 is only 3.6:1 there */
   --color-text: #0d0d0d; /* Figma: black text */
   --color-text-muted: #6b7280; /* Figma: grey text */
   --color-text-inverse: #ffffff; /* Figma: white text color */
