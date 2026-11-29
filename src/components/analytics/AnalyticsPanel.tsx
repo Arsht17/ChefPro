@@ -83,15 +83,37 @@ function Collapsible({
         className="mb-6 flex w-full items-center justify-between gap-2 text-left text-heading-xs font-semibold text-text transition-colors hover:text-primary-hover"
       >
         {title}
+        {/* Flips with the panel: same 250ms and curve, so the two read as
+            one motion. */}
         <Icon
           name="chevron"
           size={20}
-          className={`transition-transform duration-200 ${open ? '' : 'rotate-180'}`}
+          className={`transition-transform duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            open ? '' : '-scale-y-100'
+          }`}
         />
       </button>
       <div className="rounded-[24px] border border-stroke bg-white p-6">
         {children}
-        {open && <div className="mt-6 border-t border-stroke pt-6">{extra}</div>}
+        {/* Accordion (transitions.dev 21): the track animates 0fr -> 1fr so
+            the extra content grows from its real height with no measuring,
+            250ms both ways. Spacing lives on the innermost element - on the
+            track it would leave a strip that never closes. `inert` keeps the
+            hidden chart out of the tab order while collapsed. */}
+        <div
+          inert={!open}
+          className={`grid transition-[grid-template-rows] duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+          }`}
+        >
+          <div
+            className={`overflow-hidden transition-[opacity,filter] duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              open ? 'opacity-100 blur-none' : 'opacity-0 blur-[2px]'
+            }`}
+          >
+            <div className="mt-6 border-t border-stroke pt-6">{extra}</div>
+          </div>
+        </div>
       </div>
     </section>
   )
