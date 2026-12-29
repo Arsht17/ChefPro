@@ -29,7 +29,7 @@ function GoalRing({ percent }: { percent: number }) {
       />
       <text
         x="48" y="48" textAnchor="middle" dominantBaseline="central"
-        className="fill-[var(--color-numeral)] text-[20px] font-semibold"
+        className="fill-[var(--color-numeral)] text-[18px] font-bold"
       >
         {percent}%
       </text>
@@ -47,10 +47,10 @@ export function CareerGoal() {
       <div className="flex items-center gap-6 rounded-[24px] border border-stroke bg-white p-6">
         <GoalRing percent={goalPercent} />
         <div className="min-w-0">
-          <p className="text-body-m font-semibold text-text">
+          <p className="text-body-xs font-bold tracking-[0.6px] text-text uppercase">
             Goal: {user.careerGoal}
           </p>
-          <p className="mt-2 text-body-s text-text-muted">
+          <p className="mt-4 text-body-xs text-text">
             {skillsCompleted} of {user.skillsTotal} chef skills completed
           </p>
         </div>

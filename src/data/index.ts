@@ -43,7 +43,7 @@ export const user = {
   plan: 'Plus',
   avatar: avatarLarry,
   careerGoal: 'Become Sous Chef',
-  goalPercent: 60,
+  goalPercent: 67,
   skillsCompleted: 4,
   skillsTotal: 6,
 }

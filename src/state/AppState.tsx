@@ -247,13 +247,13 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | null>(null)
 
 /* The Figma frame states two numbers the skill list does not actually produce:
-   a 60% goal ring, and "4 of 6 chef skills completed". Reconciled as:
+   a 67% goal ring, and "4 of 6 chef skills completed". Reconciled as:
 
    - completed = skills at or above 55%. The seeded list (85/70/45/30/60/55)
      gives exactly 4, matching the frame.
-   - the ring is seeded at the designed 60% and then moved by the change in
+   - the ring is seeded at the designed 67% and then moved by the change in
      average skill level, so learning visibly advances it without pretending
-     the designed 60 was derived from anything. */
+     the designed 67 was derived from anything. */
 const COMPLETION_THRESHOLD = 55
 const SEED_SKILL_AVERAGE =
   initialSkills.reduce((sum, s) => sum + s.percent, 0) / initialSkills.length
