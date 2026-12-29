@@ -46,12 +46,12 @@ export function LessonPreview({ technique }: { technique: Technique }) {
   return (
     /* The card is the size container: it sits in a modal column whose width
        has little to do with the window's, so its layout reads its own width.
-       Side by side needs 404px of text column (Figma) + 32 gap + 188 media. */
+       Side by side needs 384px of text column (Figma) + 32 gap + 188 media. */
     <div
       ref={ref}
       className="@container rounded-[16px] bg-charcoal p-5 text-text-inverse motion-safe:animate-[panelIn_220ms_ease-out] sm:p-8"
     >
-      <div className="flex flex-col gap-6 sm:gap-8 @[624px]:flex-row @[624px]:items-start">
+      <div className="flex flex-col gap-6 sm:gap-8 @[604px]:flex-row @[604px]:items-start">
         <div className="flex min-w-0 flex-1 flex-col gap-6 sm:gap-8">
           <div className="flex flex-col gap-3">
             <span className="text-body-2xs font-bold uppercase">
@@ -76,7 +76,7 @@ export function LessonPreview({ technique }: { technique: Technique }) {
 
           {/* Figma 48:6129: one row, 16px apart. Only a card too narrow for
               both buttons (a phone) stacks them. */}
-          <div className="flex flex-col gap-3 @[400px]:flex-row @[400px]:gap-4">
+          <div className="flex flex-col gap-3 @[384px]:flex-row @[384px]:gap-4">
             <Button onClick={startLearning} className="whitespace-nowrap sm:min-w-[168px]">
               Start Learning
               <Icon name="arrowRight" size={16} />
@@ -90,7 +90,6 @@ export function LessonPreview({ technique }: { technique: Technique }) {
                 notify('Saved to My Collection', technique.title)
               }}
             >
-              <Icon name="save" size={14} />
               {saved ? 'Saved' : 'Save to Collection'}
             </Button>
           </div>
@@ -105,7 +104,7 @@ export function LessonPreview({ technique }: { technique: Technique }) {
           type="button"
           onClick={togglePlayback}
           aria-label={`${playing ? 'Pause' : 'Play'} the ${technique.title} preview`}
-          className="group relative aspect-square w-full max-w-[256px] shrink-0 cursor-pointer self-center overflow-hidden rounded-[24px] @[624px]:w-[188px] @[624px]:self-start"
+          className="group relative aspect-square w-full max-w-[256px] shrink-0 cursor-pointer self-center overflow-hidden rounded-[24px] @[604px]:w-[188px] @[604px]:self-start"
         >
           <video
             ref={videoRef}

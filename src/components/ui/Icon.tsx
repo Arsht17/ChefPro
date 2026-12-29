@@ -21,7 +21,6 @@ import playLg from '../../assets/icons/play-lg.svg'
 import close from '../../assets/icons/close.svg'
 import menu from '../../assets/icons/menu.svg'
 import arrowRight from '../../assets/icons/arrow-right.svg'
-import save from '../../assets/icons/save.svg'
 import chevron from '../../assets/icons/chevron.svg'
 import aiSparkle from '../../assets/icons/ai-sparkle.svg'
 
@@ -52,7 +51,6 @@ export const icons = {
   close,
   menu,
   arrowRight,
-  save,
   chevron,
   aiSparkle,
 } as const

@@ -190,7 +190,7 @@ export function LearningActivity() {
   const rows = [
     {
       icon: 'checkCircle',
-      label: 'Lessons Completed',
+      label: 'Techniques Completed',
       sub: `${state.activity.lessonsCompleted} this week`,
       value: state.activity.lessonsCompleted,
     },

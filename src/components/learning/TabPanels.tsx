@@ -140,7 +140,6 @@ export function RecipesPanel({ chef }: { chef: Chef }) {
             notify('Request sent', `${chef.name} will reply in your inbox.`)
           }
         >
-          <Icon name="save" size={14} />
           Contact
         </Button>
       </div>
